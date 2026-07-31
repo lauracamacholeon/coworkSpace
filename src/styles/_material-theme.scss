@@ -1,0 +1,88 @@
+// ---------------------------------------------------------------------------
+// Angular Material 3 (M3) theme for CoworkSpace — light + dark.
+//
+// The tonal palettes in _m3-palettes.scss are generated (via the same
+// `material-color-utilities` engine Angular's own M3 theme generator uses)
+// from the brand's seed colors — with primary/tertiary intentionally
+// swapped from the raw brand roles:
+//   primary   #91B8C1  (soft teal — used for buttons, toolbar, links)
+//   secondary #707070  (neutral text gray)
+//   tertiary  #100048  (deep indigo — accents, focus states, dark surfaces)
+// The deep indigo, mapped straight to the "primary" role, rendered as a
+// fairly saturated purple once M3 normalized it to its fixed tone-40/
+// tone-80 (that's just what that hue looks like at those tones). Using the
+// teal as primary instead reads as a calmer, more professional blue/teal
+// palette, while the indigo still appears throughout as a rich secondary
+// accent instead of disappearing.
+// ---------------------------------------------------------------------------
+@use '@angular/material' as mat;
+@use './m3-palettes' as palettes;
+
+$cw-typography: (
+  brand-family: 'Inter, system-ui, -apple-system, "Segoe UI", sans-serif',
+  plain-family: 'Inter, system-ui, -apple-system, "Segoe UI", sans-serif',
+);
+
+$cw-light-theme: mat.define-theme(
+  (
+    color: (
+      theme-type: light,
+      primary: palettes.$cw-primary-palette,
+      tertiary: palettes.$cw-tertiary-palette,
+    ),
+    typography: $cw-typography,
+    density: (
+      scale: 0,
+    ),
+  )
+);
+
+$cw-dark-theme: mat.define-theme(
+  (
+    color: (
+      theme-type: dark,
+      primary: palettes.$cw-primary-palette,
+      tertiary: palettes.$cw-tertiary-palette,
+    ),
+    typography: $cw-typography,
+    density: (
+      scale: 0,
+    ),
+  )
+);
+
+:root {
+  color-scheme: light;
+  @include mat.theme(
+    (
+      color: (
+        theme-type: light,
+        primary: palettes.$cw-primary-palette,
+        tertiary: palettes.$cw-tertiary-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
+  @include mat.all-component-themes($cw-light-theme);
+}
+
+// Toggled by ThemeService on <html> (see core/theme). Scoping the dark
+// tokens to a class — rather than only `prefers-color-scheme` — is what
+// makes the light/dark switch a user-controllable toggle instead of purely
+// following the OS setting.
+:root.dark-theme {
+  color-scheme: dark;
+  @include mat.theme(
+    (
+      color: (
+        theme-type: dark,
+        primary: palettes.$cw-primary-palette,
+        tertiary: palettes.$cw-tertiary-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
+  @include mat.all-component-colors($cw-dark-theme);
+}

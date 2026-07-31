@@ -1,0 +1,37 @@
+<article class="cw-space-card">
+  <header class="cw-space-card__header">
+    <div>
+      <h3 class="cw-space-card__name">{{ space().name }}</h3>
+      <p class="cw-space-card__type">{{ space().type | spaceTypeLabel }}</p>
+    </div>
+    <cw-badge [tone]="statusTone[space().status]">{{ space().status | spaceStatusLabel }}</cw-badge>
+  </header>
+
+  <dl class="cw-space-card__meta">
+    <div>
+      <dt>Capacidad</dt>
+      <dd>{{ space().capacity }} personas</dd>
+    </div>
+    <div>
+      <dt>Precio</dt>
+      <dd>{{ space().pricePerHour | currency: 'USD' : 'symbol' : '1.0-0' }}/h</dd>
+    </div>
+  </dl>
+
+  <ul class="cw-space-card__features">
+    @for (feature of space().features; track feature) {
+      <li>{{ feature | spaceFeatureLabel }}</li>
+    }
+  </ul>
+
+  <footer class="cw-space-card__actions">
+    <a [routerLink]="['/espacios', space().id, 'calendario']" class="cw-space-card__link">Ver calendario</a>
+    <cw-button
+      variant="primary"
+      [disabled]="space().status !== SpaceStatus.Available"
+      (clicked)="onReserve()"
+    >
+      Reservar
+    </cw-button>
+  </footer>
+</article>

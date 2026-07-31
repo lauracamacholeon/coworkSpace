@@ -1,0 +1,28 @@
+<div class="cw-calendar">
+  <div class="cw-calendar__legend">
+    <span class="cw-legend-item"><i class="cw-legend-dot cw-legend-dot--free"></i> Disponible</span>
+    <span class="cw-legend-item"><i class="cw-legend-dot cw-legend-dot--busy"></i> Ocupado (clic para ver detalle)</span>
+  </div>
+
+  <div class="cw-calendar__scroll">
+    @for (day of days(); track day.dateIso) {
+      <div class="cw-calendar__row">
+        <div class="cw-calendar__day-label">{{ day.dateLabel }}</div>
+        <div class="cw-calendar__slots">
+          @for (slot of day.slots; track slot.hour) {
+            <button
+              type="button"
+              class="cw-calendar__slot"
+              [class.cw-calendar__slot--occupied]="slot.reservation"
+              [disabled]="!slot.reservation"
+              [attr.title]="slot.reservation ? (slot.reservation.requesterName + ' · ' + slot.label) : 'Disponible ' + slot.label"
+              (click)="onSlotClick(slot)"
+            >
+              {{ slot.label }}
+            </button>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,99 @@
+<section class="cw-page">
+  <header class="cw-page__header">
+    <div>
+      <h1>Reservas</h1>
+      <p class="cw-page__subtitle">Filtra por fecha, espacio o estado. Cancela o completa reservas existentes.</p>
+    </div>
+    <cw-button variant="primary" (clicked)="openCreateDialog()">Nueva reserva</cw-button>
+  </header>
+
+  <div class="cw-filters">
+    <mat-form-field appearance="outline" class="cw-filters__field">
+      <mat-label>Fecha</mat-label>
+      <input
+        matInput
+        [matDatepicker]="filterDatePicker"
+        [value]="filterDateValue()"
+        (dateChange)="onDateFilterChange($event.value)"
+        readonly
+      />
+      <mat-datepicker-toggle matIconSuffix [for]="filterDatePicker" />
+      <mat-datepicker #filterDatePicker />
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="cw-filters__field">
+      <mat-label>Espacio</mat-label>
+      <mat-select [value]="filters().spaceId ?? ''" (selectionChange)="onSpaceFilterChange($event.value)">
+        <mat-option value="">Todos</mat-option>
+        @for (space of spaces(); track space.id) {
+          <mat-option [value]="space.id">{{ space.name }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="cw-filters__field">
+      <mat-label>Estado</mat-label>
+      <mat-select [value]="filters().status ?? ''" (selectionChange)="onStatusFilterChange($event.value)">
+        <mat-option value="">Todos</mat-option>
+        @for (status of statusOptions; track status) {
+          <mat-option [value]="status">{{ status | reservationStatusLabel }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    <cw-button variant="ghost" (clicked)="clearFilters()">Limpiar filtros</cw-button>
+  </div>
+
+  @if (loading()) {
+    <cw-page-loader />
+  } @else if (reservations().length === 0) {
+    <cw-empty-state title="No hay reservas con estos filtros" icon="🗓️" />
+  } @else {
+    <div class="cw-table-wrapper">
+      <table mat-table [dataSource]="reservations()" class="cw-table">
+        <ng-container matColumnDef="space">
+          <th mat-header-cell *matHeaderCellDef>Espacio</th>
+          <td mat-cell *matCellDef="let reservation">{{ spaceNameById().get(reservation.spaceId) ?? '—' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="date">
+          <th mat-header-cell *matHeaderCellDef>Fecha</th>
+          <td mat-cell *matCellDef="let reservation">{{ formatIsoDate(reservation.date) }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="time">
+          <th mat-header-cell *matHeaderCellDef>Horario</th>
+          <td mat-cell *matCellDef="let reservation">{{ reservation.startTime }}–{{ reservation.endTime }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="requester">
+          <th mat-header-cell *matHeaderCellDef>Solicitante</th>
+          <td mat-cell *matCellDef="let reservation">{{ reservation.requesterName }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="purpose">
+          <th mat-header-cell *matHeaderCellDef>Propósito</th>
+          <td mat-cell *matCellDef="let reservation">{{ reservation.purpose | reservationPurposeLabel }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>Estado</th>
+          <td mat-cell *matCellDef="let reservation">
+            <cw-badge [tone]="toneFor(reservation.status)">{{ reservation.status | reservationStatusLabel }}</cw-badge>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef></th>
+          <td mat-cell *matCellDef="let reservation" class="cw-table__actions">
+            @if (reservation.status === ReservationStatus.Confirmed) {
+              <cw-button variant="secondary" (clicked)="completeReservation(reservation)">Completar</cw-button>
+              <cw-button variant="danger" (clicked)="cancelReservation(reservation)">Cancelar</cw-button>
+            }
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="columns"></tr>
+        <tr mat-row *matRowDef="let row; columns: columns"></tr>
+      </table>
+    </div>
+  }
+
+</section>

@@ -1,0 +1,40 @@
+<section class="cw-page">
+  <a routerLink="/espacios" class="cw-page__back">← Volver a espacios</a>
+
+  @if (space(); as s) {
+    <header class="cw-page__header">
+      <h1>Calendario de ocupación · {{ s.name }}</h1>
+      <p class="cw-page__subtitle">Selecciona un rango de fechas y haz clic en un horario ocupado para ver el detalle.</p>
+    </header>
+
+    <div class="cw-calendar-controls">
+      <mat-form-field appearance="outline" class="cw-filters__field">
+        <mat-label>Desde</mat-label>
+        <input matInput [matDatepicker]="calStartPicker" [value]="rangeStartDate()" (dateChange)="onRangeStartChange($event.value)" readonly />
+        <mat-datepicker-toggle matIconSuffix [for]="calStartPicker" />
+        <mat-datepicker #calStartPicker />
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="cw-filters__field">
+        <mat-label>Hasta</mat-label>
+        <input matInput [matDatepicker]="calEndPicker" [value]="rangeEndDate()" [min]="rangeStartDate()" (dateChange)="onRangeEndChange($event.value)" readonly />
+        <mat-datepicker-toggle matIconSuffix [for]="calEndPicker" />
+        <mat-datepicker #calEndPicker />
+      </mat-form-field>
+    </div>
+
+    @defer (on viewport; prefetch on idle) {
+      <cw-calendar-grid
+        [rangeStart]="rangeStart()"
+        [rangeEnd]="rangeEnd()"
+        [reservations]="reservations()"
+        (slotSelected)="onSlotSelected($event)"
+      />
+    } @placeholder (minimum 150ms) {
+      <div class="cw-calendar-skeleton" aria-hidden="true"></div>
+    } @loading (minimum 150ms) {
+      <div class="cw-calendar-skeleton" aria-hidden="true"></div>
+    }
+  } @else {
+    <cw-empty-state title="Espacio no encontrado" description="Vuelve al listado de espacios e intenta de nuevo." />
+  }
+</section>

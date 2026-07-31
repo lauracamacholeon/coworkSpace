@@ -1,0 +1,106 @@
+.cw-page__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+
+  h1 { margin: 0; font-size: 1.4rem; }
+}
+
+.cw-page__subtitle { margin: 0.2rem 0 0; color: var(--color-text-muted); font-size: 0.9rem; }
+
+.cw-filters {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.cw-filters__field {
+  width: 190px;
+}
+
+.cw-table-wrapper {
+  // overflow-x MUST allow scrolling (auto), not hide it: the table is
+  // wider than a phone screen, so hiding horizontal overflow silently
+  // clips the right-most columns (Propósito/Estado/actions) instead of
+  // letting the user scroll to see them. overflow-y stays visible/auto —
+  // the wrapper should never scroll vertically, only widen with content.
+  overflow-x: auto;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.cw-table {
+  width: 100%;
+  font-size: 0.85rem;
+
+  // A row with "Completar/Cancelar" buttons (~40px tall) needs more room
+  // than a row that's just a badge (e.g. "Completada", where the actions
+  // cell renders nothing) — without a fixed row height, Material sizes
+  // each <tr> to its own tallest cell, so rows end up visibly different
+  // heights next to each other. Setting the row-height token explicitly
+  // forces every row to the same height regardless of what it contains.
+  --mat-table-row-item-container-height: 60px;
+  --mat-table-header-container-height: 48px;
+
+  th.mat-mdc-header-cell {
+    color: var(--color-text-muted);
+    font-weight: 600;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  // All cells share the exact same vertical padding (0) so every cell in a
+  // row resolves to the same height and their border-bottom lines land on
+  // the same pixel row. The actions cell used to add its own extra
+  // vertical padding on top of Material's default row height, making it
+  // taller than its siblings — that height mismatch, not a rendering
+  // glitch, was what made the divider lines look staggered/misaligned.
+  td.mat-mdc-cell,
+  th.mat-mdc-header-cell {
+    padding: 0 0.9rem;
+    white-space: nowrap;
+  }
+
+  tr.mat-mdc-row {
+    transition: background-color 0.12s ease;
+    &:hover { background: var(--mat-sys-surface-container-low); }
+  }
+}
+
+.cw-table__actions {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  gap: 0.4rem;
+}
+
+@media (max-width: 640px) {
+  // Standalone action buttons (not the compact in-table ones, which must
+  // stay inline for the table to make sense) go full-width and stack on
+  // phone-sized screens — bigger, easier tap targets instead of a small
+  // button floated in a flex row.
+  .cw-page__header {
+    flex-direction: column;
+    align-items: stretch;
+
+    cw-button {
+      width: 100%;
+    }
+  }
+
+  .cw-filters {
+    flex-direction: column;
+    align-items: stretch;
+
+    .cw-filters__field {
+      width: 100%;
+    }
+  }
+}

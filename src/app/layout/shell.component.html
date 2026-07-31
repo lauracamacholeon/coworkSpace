@@ -1,0 +1,71 @@
+<mat-sidenav-container class="cw-shell">
+  <mat-sidenav
+    #drawer
+    class="cw-shell__drawer"
+    mode="over"
+    [opened]="mobileMenuOpen()"
+    (openedChange)="mobileMenuOpen.set($event)"
+  >
+    <mat-nav-list>
+      <a mat-list-item routerLink="/espacios" routerLinkActive="is-active" (click)="closeMobileMenu()">
+        <fa-icon matListItemIcon [icon]="icons.doorOpen" />
+        <span matListItemTitle>Espacios</span>
+      </a>
+      <a mat-list-item routerLink="/reservas" routerLinkActive="is-active" (click)="closeMobileMenu()">
+        <fa-icon matListItemIcon [icon]="icons.calendarDays" />
+        <span matListItemTitle>Reservas</span>
+      </a>
+      <a mat-list-item routerLink="/reportes" routerLinkActive="is-active" (click)="closeMobileMenu()">
+        <fa-icon matListItemIcon [icon]="icons.chartColumn" />
+        <span matListItemTitle>Reportes</span>
+      </a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <mat-toolbar color="primary" class="cw-shell__header">
+      <button
+        type="button"
+        mat-icon-button
+        class="cw-shell__menu-toggle"
+        aria-label="Abrir menú de navegación"
+        (click)="toggleMobileMenu()"
+      >
+        <fa-icon [icon]="icons.bars" />
+      </button>
+
+      <div class="cw-shell__brand">
+        <fa-icon [icon]="icons.building" aria-hidden="true" />
+        <span>CoworkSpace</span>
+      </div>
+
+      <nav class="cw-shell__nav" aria-label="Navegación principal">
+        <a routerLink="/espacios" routerLinkActive="is-active">Espacios</a>
+        <a routerLink="/reservas" routerLinkActive="is-active">Reservas</a>
+        <a routerLink="/reportes" routerLinkActive="is-active">Reportes</a>
+      </nav>
+
+      <span class="cw-shell__spacer"></span>
+
+      <button
+        type="button"
+        mat-icon-button
+        class="cw-shell__theme-toggle"
+        [matTooltip]="theme.mode() === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'"
+        [attr.aria-label]="theme.mode() === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'"
+        (click)="theme.toggle()"
+      >
+        <fa-icon [icon]="theme.mode() === 'dark' ? icons.sun : icons.moon" />
+      </button>
+    </mat-toolbar>
+
+    <main class="cw-shell__content">
+      <router-outlet />
+    </main>
+
+    <footer class="cw-shell__footer">
+      <span>© {{ currentYear }} CoworkSpace · Prueba técnica frontend</span>
+      <span class="cw-shell__version">v{{ appVersion }}</span>
+    </footer>
+  </mat-sidenav-content>
+</mat-sidenav-container>

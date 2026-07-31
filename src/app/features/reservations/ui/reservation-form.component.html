@@ -1,0 +1,75 @@
+<form class="cw-form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+  @if (serverErrors().length) {
+    <div class="cw-form__server-errors" role="alert">
+      <ul>
+        @for (error of serverErrors(); track error) {
+          <li>{{ error }}</li>
+        }
+      </ul>
+    </div>
+  }
+
+  <mat-form-field appearance="outline" class="cw-form__field--full">
+    <mat-label>Espacio</mat-label>
+    <mat-select formControlName="spaceId">
+      @for (space of spaces(); track space.id) {
+        <mat-option [value]="space.id">{{ space.name }} · hasta {{ space.capacity }} personas</mat-option>
+      }
+    </mat-select>
+    @if (form.controls.spaceId.touched && form.controls.spaceId.invalid) {
+      <mat-error>Selecciona un espacio.</mat-error>
+    }
+  </mat-form-field>
+
+  <div class="cw-form__row">
+    <mat-form-field appearance="outline">
+      <mat-label>Fecha</mat-label>
+      <input matInput [matDatepicker]="datePicker" formControlName="date" [min]="minDate" readonly />
+      <mat-datepicker-toggle matIconSuffix [for]="datePicker" />
+      <mat-datepicker #datePicker />
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Nº de personas</mat-label>
+      <input matInput type="number" min="1" [max]="selectedSpace()?.capacity ?? 999" formControlName="attendeesCount" />
+    </mat-form-field>
+  </div>
+
+  <div class="cw-form__row">
+    <mat-form-field appearance="outline">
+      <mat-label>Hora inicio</mat-label>
+      <input matInput type="time" formControlName="startTime" [min]="openingTime" [max]="closingTime" />
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Hora fin</mat-label>
+      <input matInput type="time" formControlName="endTime" [min]="openingTime" [max]="closingTime" />
+    </mat-form-field>
+  </div>
+  <p class="cw-form__hint">
+    Horario laboral: {{ openingTime }}–{{ closingTime }} · Duración entre {{ minHours }} y {{ maxHours }} horas.
+  </p>
+  @if (form.touched && form.errors?.['timeOrder']) {
+    <p class="cw-form__error">La hora de fin debe ser posterior a la hora de inicio.</p>
+  }
+
+  <mat-form-field appearance="outline" class="cw-form__field--full">
+    <mat-label>Solicitante</mat-label>
+    <input matInput type="text" formControlName="requesterName" placeholder="Nombre completo" />
+    @if (form.controls.requesterName.touched && form.controls.requesterName.invalid) {
+      <mat-error>Ingresa un nombre válido (mínimo 2 caracteres).</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="cw-form__field--full">
+    <mat-label>Propósito</mat-label>
+    <mat-select formControlName="purpose">
+      @for (option of purposeOptions; track option[0]) {
+        <mat-option [value]="option[0]">{{ option[1] }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <div class="cw-form__actions">
+    <cw-button type="button" variant="secondary" (clicked)="onCancel()">Cancelar</cw-button>
+    <cw-button type="submit" variant="primary" [loading]="submitting()">Confirmar reserva</cw-button>
+  </div>
+</form>

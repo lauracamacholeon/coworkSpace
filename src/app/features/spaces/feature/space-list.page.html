@@ -1,0 +1,22 @@
+<section class="cw-page">
+  <header class="cw-page__header">
+    <div>
+      <h1>Espacios disponibles</h1>
+      <p class="cw-page__subtitle">{{ availableCount() }} de {{ spaces().length }} espacios disponibles ahora mismo.</p>
+    </div>
+  </header>
+
+  @if (loading()) {
+    <cw-page-loader />
+  } @else if (error()) {
+    <cw-empty-state icon="⚠️" title="No se pudieron cargar los espacios" [description]="error() ?? ''" />
+  } @else if (spaces().length === 0) {
+    <cw-empty-state title="Aún no hay espacios registrados" />
+  } @else {
+    <div class="cw-page__grid">
+      @for (space of spaces(); track space.id) {
+        <cw-space-card [space]="space" (reserve)="openReservationDialog($event)" />
+      }
+    </div>
+  }
+</section>

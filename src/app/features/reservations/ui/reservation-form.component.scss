@@ -1,0 +1,64 @@
+.cw-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.cw-form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.cw-form__field--full {
+  width: 100%;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+.cw-form__hint {
+  margin: -0.5rem 0 0.25rem;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.cw-form__error {
+  margin: -0.25rem 0 0.25rem;
+  font-size: 0.78rem;
+  color: var(--mat-sys-error);
+}
+
+.cw-form__server-errors {
+  background: var(--mat-sys-error-container);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.25rem;
+
+  ul { margin: 0; padding-left: 1.1rem; }
+  li { color: var(--mat-sys-on-error-container); font-size: 0.85rem; }
+}
+
+.cw-form__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 520px) {
+  .cw-form__row { grid-template-columns: 1fr; }
+
+  // Same rule as everywhere else in the app: standalone action buttons
+  // become full-width and stack (in reverse — primary action on top,
+  // easiest to reach with a thumb) on phone-sized screens.
+  .cw-form__actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+
+    cw-button {
+      width: 100%;
+    }
+  }
+}

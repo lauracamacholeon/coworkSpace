@@ -1,0 +1,29 @@
+@switch (variant()) {
+  @case ('primary') {
+    <button matButton="filled" [type]="type()" [disabled]="disabled() || loading()" (click)="onClick()" color="primary">
+      <ng-container *ngTemplateOutlet="content" />
+    </button>
+  }
+  @case ('danger') {
+    <button matButton="filled" [type]="type()" [disabled]="disabled() || loading()" (click)="onClick()" color="warn">
+      <ng-container *ngTemplateOutlet="content" />
+    </button>
+  }
+  @case ('ghost') {
+    <button matButton [type]="type()" [disabled]="disabled() || loading()" (click)="onClick()" color="primary">
+      <ng-container *ngTemplateOutlet="content" />
+    </button>
+  }
+  @default {
+    <button matButton="outlined" [type]="type()" [disabled]="disabled() || loading()" (click)="onClick()">
+      <ng-container *ngTemplateOutlet="content" />
+    </button>
+  }
+}
+
+<ng-template #content>
+  @if (loading()) {
+    <mat-progress-spinner diameter="16" mode="indeterminate" style="display:inline-block; vertical-align:middle; margin-right:6px" />
+  }
+  <ng-content />
+</ng-template>

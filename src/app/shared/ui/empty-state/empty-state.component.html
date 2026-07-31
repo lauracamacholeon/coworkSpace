@@ -1,0 +1,16 @@
+<div class="cw-empty">
+  @if (animated()) {
+    @defer (on viewport; prefetch on idle) {
+      <cw-lottie-player path="lottie/empty-breath.json" [width]="72" [height]="72" />
+    } @placeholder {
+      <span class="cw-empty__icon" aria-hidden="true">{{ icon() }}</span>
+    }
+  } @else {
+    <span class="cw-empty__icon" aria-hidden="true">{{ icon() }}</span>
+  }
+  <p class="cw-empty__title">{{ title() }}</p>
+  @if (description()) {
+    <p class="cw-empty__desc">{{ description() }}</p>
+  }
+  <ng-content />
+</div>

@@ -1,0 +1,28 @@
+.cw-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+
+  // Success/warning have no dedicated M3 role, so they're hand-tuned. The
+  // light values are the default; :host-context(.dark-theme) below swaps
+  // them for a dark-safe pair so a completed/confirmed badge stays legible
+  // instead of a light-mode-only green surviving unreadably onto a dark
+  // background. (Using an explicit class override here rather than the
+  // `light-dark()` CSS function, which the build's CSS minifier collapses
+  // to a single static value instead of preserving it as a runtime switch.)
+  &--success { background: #dcfce7; color: #166534; }
+  &--warning { background: #fef3c7; color: #92400e; }
+  &--danger { background: var(--mat-sys-error-container); color: var(--mat-sys-on-error-container); }
+  &--info { background: var(--mat-sys-tertiary-container); color: var(--mat-sys-on-tertiary-container); }
+  &--neutral { background: var(--mat-sys-surface-container-high); color: var(--mat-sys-on-surface-variant); }
+}
+
+:host-context(.dark-theme) .cw-badge {
+  &--success { background: #14532d; color: #bbf7d0; }
+  &--warning { background: #78350f; color: #fde68a; }
+}

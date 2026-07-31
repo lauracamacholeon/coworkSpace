@@ -1,0 +1,123 @@
+.cw-shell {
+  min-height: 100vh;
+}
+
+.cw-shell__drawer {
+  width: 240px;
+
+  a.is-active {
+    background: var(--mat-sys-primary-container);
+    color: var(--mat-sys-on-primary-container);
+  }
+}
+
+// mat-sidenav-content becomes a flex column so the footer sticks to the
+// bottom of the viewport on short pages instead of floating mid-page.
+::ng-deep .cw-shell .mat-drawer-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.cw-shell__header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.cw-shell__menu-toggle {
+  display: none;
+}
+
+.cw-shell__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 800;
+  font-size: 1.05rem;
+  margin-right: 0.5rem;
+}
+
+.cw-shell__nav {
+  display: flex;
+  gap: 0.25rem;
+
+  a {
+    text-decoration: none;
+    color: inherit;
+    opacity: 0.85;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.5rem 0.85rem;
+    border-radius: var(--radius-md);
+    transition: background-color 0.15s ease, opacity 0.15s ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.14);
+      opacity: 1;
+    }
+
+    &.is-active {
+      background: rgba(255, 255, 255, 0.22);
+      opacity: 1;
+    }
+  }
+}
+
+.cw-shell__spacer {
+  flex: 1 1 auto;
+}
+
+.cw-shell__theme-toggle {
+  flex-shrink: 0;
+}
+
+.cw-shell__content {
+  flex: 1 0 auto;
+  padding: 1.5rem;
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.cw-shell__footer {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.cw-shell__version {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+}
+
+// Mobile: collapse the inline nav behind the hamburger + sidenav drawer.
+@media (max-width: 640px) {
+  .cw-shell__menu-toggle {
+    display: inline-flex;
+  }
+
+  .cw-shell__nav {
+    display: none;
+  }
+
+  .cw-shell__content {
+    padding: 1rem;
+  }
+
+  .cw-shell__footer {
+    padding: 1rem;
+    justify-content: center;
+    text-align: center;
+  }
+}

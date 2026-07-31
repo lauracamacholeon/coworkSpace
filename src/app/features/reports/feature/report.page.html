@@ -1,0 +1,55 @@
+<section class="cw-page">
+  <header class="cw-page__header">
+    <h1>Reporte de ocupación</h1>
+    <p class="cw-page__subtitle">Selecciona un espacio y un rango de fechas para ver sus métricas de ocupación.</p>
+  </header>
+
+  <div class="cw-filters">
+    <mat-form-field appearance="outline" class="cw-filters__field">
+      <mat-label>Espacio</mat-label>
+      <mat-select [value]="selectedSpaceId()" (selectionChange)="onSpaceChange($event.value)">
+        @for (space of spaces(); track space.id) {
+          <mat-option [value]="space.id">{{ space.name }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="cw-filters__field">
+      <mat-label>Desde</mat-label>
+      <input matInput [matDatepicker]="startPicker" [value]="rangeStartDate()" (dateChange)="onRangeStartChange($event.value)" readonly />
+      <mat-datepicker-toggle matIconSuffix [for]="startPicker" />
+      <mat-datepicker #startPicker />
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="cw-filters__field">
+      <mat-label>Hasta</mat-label>
+      <input matInput [matDatepicker]="endPicker" [value]="rangeEndDate()" [min]="rangeStartDate()" (dateChange)="onRangeEndChange($event.value)" readonly />
+      <mat-datepicker-toggle matIconSuffix [for]="endPicker" />
+      <mat-datepicker #endPicker />
+    </mat-form-field>
+  </div>
+
+  @if (report(); as r) {
+    <div class="cw-report-grid">
+      <div class="cw-report-card">
+        <span class="cw-report-card__label">Total de reservas</span>
+        <span class="cw-report-card__value">{{ r.totalReservations }}</span>
+      </div>
+      <div class="cw-report-card">
+        <span class="cw-report-card__label">Horas totales reservadas</span>
+        <span class="cw-report-card__value">{{ r.totalHoursBooked }} h</span>
+      </div>
+      <div class="cw-report-card">
+        <span class="cw-report-card__label">% de ocupación</span>
+        <span class="cw-report-card__value">{{ r.occupancyPercentage }}%</span>
+      </div>
+      <div class="cw-report-card">
+        <span class="cw-report-card__label">Espacio con mayor ocupación</span>
+        <span class="cw-report-card__value cw-report-card__value--small">
+          {{ r.mostOccupiedSpace ? r.mostOccupiedSpace.spaceName + ' (' + r.mostOccupiedSpace.totalHours + ' h)' : 'N/A' }}
+        </span>
+      </div>
+    </div>
+    <p class="cw-report-range">Período: {{ formatIsoDate(r.rangeStart) }} – {{ formatIsoDate(r.rangeEnd) }}</p>
+  } @else {
+    <cw-empty-state title="Selecciona un espacio" description="Elige un espacio para generar su reporte de ocupación." />
+  }
+</section>
