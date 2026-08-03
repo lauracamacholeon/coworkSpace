@@ -1,0 +1,15 @@
+[build]
+  command = "npm run build"
+  publish = "dist/coworkspace/browser"
+
+[build.environment]
+  # Angular 21 / Angular CLI 21 requieren Node >= 20.
+  NODE_VERSION = "20"
+
+# SPA fallback: cualquier ruta que no sea un archivo estático (assets, JS, CSS)
+# se resuelve con index.html para que el Router de Angular la maneje en el cliente.
+# Sin esto, refrescar la página en /espacios/123/calendario da 404 en Netlify.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
